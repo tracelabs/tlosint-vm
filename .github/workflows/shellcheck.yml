@@ -2,19 +2,25 @@ name: Shellcheck
 permissions:
   contents: read
 
+# Required check, so it has to report on every PR. Don't add a paths filter here:
+# a workflow that never starts leaves the PR waiting forever.
 on:
   pull_request:
-    paths:
-      - "**/*.sh"
-      - "scripts/**"
-      - "**/*.md"
 
 jobs:
   shellcheck:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v5
+        with:
+          fetch-depth: 2
+      - name: Check for shell changes
+        id: changes
+        run: |
+          files=$(git diff --name-only HEAD^1 HEAD -- '*.sh' 'scripts/')
+          [ -z "$files" ] || echo "shell=true" >> "$GITHUB_OUTPUT"
       - name: Run Shellcheck
+        if: steps.changes.outputs.shell == 'true'
         uses: ludeeus/action-shellcheck@2.0.0
         with:
-           severity: warning
+          severity: warning
