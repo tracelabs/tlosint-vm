@@ -95,7 +95,7 @@
     "Homepage": {
       "Locked": false,
       "StartPage": "homepage",
-      "URL": "https://google.com/",
+      "URL": "https://google.com/"
     },
     "InstallAddonsPermission": {
       "Allow": [],
